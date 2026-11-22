@@ -69,6 +69,7 @@ the end of the run and is identical. First 12 characters: `eslestirme.sql a01d9a
 | 2026-11-22 | Screenshots are not edited | `powershell -File 03-muhasebe/vitrin/ekran_al.ps1` | PNGs at 2880 px width from the running app's URLs, with a clean browser profile each time · on the first try the chart lines were captured before their animation finished (blank); the animation was turned off and the images retaken |
 | 2026-11-22 | No Turkish interface text on the English screen | text nodes of the three tabs scanned for Turkish letters in the running app | What remains is data: customer and vendor names, an account name from the chart of accounts, document texts |
 | 2026-11-22 | The engine did not change after the exam | current SHA-256 of the engine files compared with `motor_sha256` in the exam report | 14 of 14 identical. What changed after the exam is outside the engine: interface texts and the chart animation, the showcase files |
+| 2026-11-22 | Demo video | `sha256sum` · `ffprobe` · `ffmpeg -af ebur128=peak=true` · 10 frames extracted and read one by one | `video/sap-hana-bank-reconciliation-en-voiced.mp4`: 46.4 s, 1920×1080, 30 fps, H.264 + AAC · −16.1 LUFS, peak −1.9 dBFS · every number on screen matches the exam rows above · voice: Kokoro (af_heart), generated locally · the spoken line "it is never asked again" is stronger than what was measured: a payment from a learned IBAN is matched without asking when its amount fits open invoices (see the README) |
 
 ## Intermediate results (before a fix, for the record)
 

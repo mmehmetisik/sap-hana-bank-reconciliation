@@ -14,6 +14,8 @@
 
 ![20 November 2026: 17 lines in 3 accounts, 15 matched automatically, 1 suggestion, 1 STOP](images/01-today.png)
 
+▶️ **Demo video:** [46 seconds, with voice-over](video/sap-hana-bank-reconciliation-en-voiced.mp4) (text-to-speech voice, Kokoro, generated locally)
+
 **Part 3 of my SAP HANA Finance Series.** Part 1: [13-week cash forecast](https://github.com/mmehmetisik/sap-hana-cash-forecast) ·
 Part 2: [VAT return pre-filing check](https://github.com/mmehmetisik/sap-hana-vat-precheck).
 Same fictitious company and ledger, SAP table structure, Turkish chart of accounts.
@@ -41,7 +43,7 @@ changed" can send a payment to a fraudster; the company finds out when the real 
    went to, the vendor's registered IBAN (`LFBK` · `TIBAN`), and what to do in the next hour. Never matched automatically.
 4. **A customer calls: "We sent the money."** Type the name, get one sentence: *"Most likely received: on November 20
    from KAYALIDERE YATIRIM HOLDING A.S., TRY 1,247,847.22, the total of 2 invoices. Please confirm."* Confirming
-   teaches the assistant the holding's IBAN; next time it does not ask.
+   teaches the assistant the holding's IBAN, so its next payment can be matched without asking.
 5. **Month end.** *"End of October 2026: why do the bank and the ledger differ?"* TRY 3,568,700.96 on the TRY account,
    all of it 13 payments booked on 30 October that left the bank on 2 November. Unexplained difference: 0.00.
 6. **The trust card.** What each label promised and what the blind test measured, with 95% intervals; and the lines
@@ -89,11 +91,12 @@ All measured on the exam seed, run once. Commands and outputs: [EVIDENCE.md](EVI
 - **So *Yours* was right 6 times out of 9.** The six were money received by mistake; the other three are the lines
   above. None of the three was matched to a wrong invoice.
 
-## Teach once, never ask again
+## Teach once
 
 When a person confirms a match, the assistant keeps the link: this IBAN pays for this customer, this sender name means
 that customer, this customer deducts a fee. Payments proven by an invoice number or a tax ID teach it too. The next
-payment from the same sender is matched automatically. A link that points to more than one customer — a holding
+payment from the same sender is matched automatically when its amount fits open invoices. A link that points to
+more than one customer — a holding
 paying for two group companies — never makes a line "certain" on its own.
 
 Measured month by month on the exam seed, the share of lines that needed a person fell from 4.2% in December to 1.3% in
@@ -238,6 +241,7 @@ UI5 Web Components 2.29 (SAP Fiori Horizon) · Recharts · pytest
 ## What is in this repository
 
 - This README and the screenshots in [`images/`](images/). A script takes them from the running app; nothing is edited by hand.
+- Demo video: [`video/`](video/).
 - The HANA tables: [`hana/schema.sql`](hana/schema.sql). The matching functions are part of the engine and are not here.
 - The rules with sources: [`RULES.md`](RULES.md).
 - Small sample data from the exam's last day, [`sample-data/`](sample-data/): the three MT940 files as the bank sent
