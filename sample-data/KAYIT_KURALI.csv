@@ -1,0 +1,8 @@
+VGINT,AD_TR,AD_EN,ISLEM,BORC_HESAP,ALACAK_HESAP
+ZBSM,BSMV,BSMV tax,KAYIT,7700000004,
+ZDUZ,Düzenli ödeme,Recurring payment,ESLESTIR,,
+ZDVZ,Döviz alım-satımı,Currency exchange,ESLESTIR,,
+ZIAD,İade,Return,ESLESTIR,,
+ZMSF,Banka masrafı,Bank fee,KAYIT,7700000004,
+ZODE,Satıcı ödemesi,Vendor payment,ESLESTIR,,
+ZTAH,Müşteri tahsilatı,Customer payment,TAKAS,,
